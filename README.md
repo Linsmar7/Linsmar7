@@ -41,7 +41,7 @@
 </p>
 
 ◆ **FRONTEND**<br>
-<kbd>React</kbd> <kbd>Next.js</kbd> <kbd>Angular</kbd> <kbd>TypeScript</kbd> <kbd>JavaScript</kbd> <kbd>Tailwind CSS</kbd> <kbd>HTML5</kbd> <kbd>CSS3</kbd> <kbd>Styled Components</kbd> <kbd>Material UI</kbd> <kbd>Gatsby</kbd>
+<kbd>React</kbd> <kbd>Next.js</kbd> <kbd>Angular</kbd> <kbd>TypeScript</kbd> <kbd>JavaScript</kbd> <kbd>Tailwind CSS</kbd> <kbd>HTML5</kbd> <kbd>CSS3</kbd> <kbd>Material UI</kbd> <kbd>Styled Components</kbd>
 
 ◆ **BACKEND & BANCO DE DADOS**<br>
 <kbd>PHP</kbd> <kbd>Laravel</kbd> <kbd>Drupal</kbd> <kbd>Node.js</kbd> <kbd>Express</kbd> <kbd>PostgreSQL</kbd> <kbd>SQLite</kbd> <kbd>Drizzle ORM</kbd> <kbd>Prisma</kbd> <kbd>Python</kbd> <kbd>C++</kbd>
@@ -52,24 +52,23 @@
 ## <img src="profile/title-stats.svg" width="880" alt="05 / Atividade" />
 
 <p align="center">
-  <img src="https://streak-stats.demolab.com/?user=Linsmar7&locale=pt_BR&background=0F081D&border=392259&stroke=392259&ring=8850BF&fire=D6ACF2&currStreakNum=FBF7FF&sideNums=FBF7FF&currStreakLabel=D6ACF2&sideLabels=C084FC&dates=94A3B8&border_radius=16" width="880" alt="Sequência e contribuições no GitHub" />
+  <img src="profile/stats.svg" width="880" alt="Estatísticas do GitHub" />
 </p>
 <p align="center">
   <img src="profile/langs.svg" width="880" alt="Linguagens mais usadas" />
 </p>
-<p align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=Linsmar7&bg_color=0f081d&color=d6acf2&line=8850bf&point=fbf7ff&area=true&area_color=5a378c&border_color=392259&radius=16&custom_title=Contribui%C3%A7%C3%B5es%20recentes" width="880" alt="Gráfico de atividade recente no GitHub" />
-</p>
 
 <!--
-  Quer ativar os cards 100% locais + heatmap 2D e 3D isométrico (igual ao dutrapedro06)?
+  Para ativar atualização automática diária + heatmaps 2D e 3D isométrico (igual ao dutrapedro06):
   1. Copie `profile/stats-workflow.yml` para `.github/workflows/stats.yml`
   2. Rode o workflow em Actions -> "Atualizar estatísticas do perfil"
-  3. Troque os blocos acima por:
-     <p align="center"><img src="profile/stats.svg" width="880" alt="Estatísticas do GitHub" /></p>
-     <p align="center"><img src="profile/langs.svg" width="880" alt="Linguagens mais usadas" /></p>
-     <p align="center"><img src="profile/heatmap.svg" width="880" alt="Contribuições no último ano" /></p>
-     <p align="center"><img src="profile/heatmap-3d.svg" width="880" alt="Contribuições no último ano em 3D" /></p>
+  3. Descomente as duas linhas abaixo:
+  <p align="center">
+    <img src="profile/heatmap.svg" width="880" alt="Contribuições no último ano" />
+  </p>
+  <p align="center">
+    <img src="profile/heatmap-3d.svg" width="880" alt="Contribuições no último ano em 3D" />
+  </p>
 -->
 
 ## <img src="profile/title-contact.svg" width="880" alt="06 / Contato" />

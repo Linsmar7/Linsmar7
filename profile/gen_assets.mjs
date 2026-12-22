@@ -94,7 +94,7 @@ function header() {
 
   const codeLines = code
     .map((line, i) => {
-      const y = 122 + i * 24;
+      const y = 114 + i * 24;
       const delay = (0.55 + i * 0.2).toFixed(2);
       let spans = "";
       if (line.type === "open") {
@@ -113,9 +113,9 @@ function header() {
       }
 
       return (
-        `<text x="734" y="${y}" font-family="${MONO}" font-size="13" opacity="0" xml:space="preserve">${spans}` +
+        `<text x="720" y="${y}" font-family="${MONO}" font-size="12.5" opacity="0" xml:space="preserve">${spans}` +
         `<animate attributeName="opacity" from="0" to="1" dur=".35s" begin="${delay}s" fill="freeze"/></text>` +
-        `<text x="716" y="${y}" font-family="${MONO}" font-size="11.5" fill="#4c3570" text-anchor="end">${i + 1}</text>`
+        `<text x="702" y="${y}" font-family="${MONO}" font-size="11" fill="#5e448a" text-anchor="end">${i + 1}</text>`
       );
     })
     .join("");
@@ -134,9 +134,9 @@ function header() {
     <stop offset="1" stop-color="${PURPLE_200}" stop-opacity="0"/>
   </radialGradient>
   <linearGradient id="nameGrad" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0" stop-color="${PURPLE_300}"/>
-    <stop offset=".5" stop-color="${PURPLE_200}"/>
-    <stop offset="1" stop-color="${PURPLE_100}"/>
+    <stop offset="0" stop-color="#9d64dc"/>
+    <stop offset=".5" stop-color="#c084fc"/>
+    <stop offset="1" stop-color="#ebd4ff"/>
   </linearGradient>
   <linearGradient id="barGrad" x1="0" y1="0" x2="1" y2="0">
     <stop offset="0" stop-color="${PURPLE_300}"/>
@@ -193,15 +193,15 @@ ${typerTexts.join("\n")}
 
 <!-- Glass code card -->
 <g>
-  <rect x="678" y="54" width="468" height="262" rx="14" fill="${PANEL}" stroke="${BORDER}"/>
-  <path d="M678 68 a14 14 0 0 1 14 -14 h440 a14 14 0 0 1 14 14 v18 h-468z" fill="${PANEL2}"/>
-  <line x1="678" y1="86" x2="1146" y2="86" stroke="${BORDER}" stroke-opacity=".6"/>
-  <circle cx="700" cy="70" r="5.2" fill="#ff5f57"/>
-  <circle cx="718" cy="70" r="5.2" fill="#febc2e"/>
-  <circle cx="736" cy="70" r="5.2" fill="#28c840"/>
-  ${text(912, 74, "linsmar.ts", 12, PURPLE_100, MONO, 500, "middle")}
+  <rect x="664" y="46" width="486" height="278" rx="14" fill="${PANEL}" stroke="${BORDER}"/>
+  <path d="M664 60 a14 14 0 0 1 14 -14 h458 a14 14 0 0 1 14 14 v18 h-486z" fill="${PANEL2}"/>
+  <line x1="664" y1="78" x2="1150" y2="78" stroke="${BORDER}" stroke-opacity=".6"/>
+  <circle cx="686" cy="62" r="5.2" fill="#ff5f57"/>
+  <circle cx="704" cy="62" r="5.2" fill="#febc2e"/>
+  <circle cx="722" cy="62" r="5.2" fill="#28c840"/>
+  ${text(907, 66, "linsmar.ts", 12, PURPLE_100, MONO, 500, "middle")}
   ${codeLines}
-  <rect x="756" y="${122 + 7 * 24 - 12}" width="8.5" height="15" fill="${PURPLE_100}" class="cur" opacity="0">
+  <rect x="742" y="${114 + 7 * 24 - 12}" width="8.5" height="15" fill="${PURPLE_100}" class="cur" opacity="0">
     <animate attributeName="opacity" from="0" to="1" dur=".1s" begin="2.2s" fill="freeze"/>
   </rect>
 </g>`;
