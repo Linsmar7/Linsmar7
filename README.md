@@ -27,7 +27,7 @@
 
 <p align="center">
   <a href="https://rankedly-gamma.vercel.app"><img src="profile/project-rankedly.svg" width="49%" alt="RankedLy" /></a>
-  <a href="https://github.com/Linsmar7/tga-winners"><img src="profile/project-tga.svg" width="49%" alt="TGA Winners" /></a>
+  <a href="https://tgawinners.ploy.ivensauro.dev"><img src="profile/project-tga.svg" width="49%" alt="TGA Winners" /></a>
   <a href="https://github.com/Linsmar7/aurora-finance"><img src="profile/project-aurora.svg" width="49%" alt="Aurora Finance" /></a>
   <a href="https://github.com/Linsmar7/gridvideo"><img src="profile/project-gridvideo.svg" width="49%" alt="GridVideo" /></a>
   <a href="https://github.com/Linsmar7/links"><img src="profile/project-links.svg" width="49%" alt="Links" /></a>

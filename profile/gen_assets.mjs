@@ -441,7 +441,7 @@ const PROJECTS = [
     "The Game Awards prediction pool with live SSE scoring, 5×5 Bingo, predictions, 2014–2025 archive and anti-spoiler quiz.",
     ["React", "Node.js", "SQLite", "SSE"],
     GOLD,
-    "PUBLIC",
+    "LIVE",
     null,
   ],
   [
