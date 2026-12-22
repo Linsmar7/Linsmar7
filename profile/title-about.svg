@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 52" width="880" height="52" role="img">
-<title>01 / SOBRE</title>
+<title>01 / ABOUT</title>
 
 <defs>
   <linearGradient id="accent-about" x1="0" y1="0" x2="0" y2="1">
@@ -14,5 +14,5 @@
 <rect x="272.8" y="18" width="8.5" height="17" fill="#8850bf">
   <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.5;.5;1" dur="1.1s" repeatCount="indefinite"/>
 </rect>
-<text x="858" y="31" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="11" font-weight="600" fill="#94a3b8" text-anchor="end" letter-spacing="2">SOBRE</text>
+<text x="858" y="31" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="11" font-weight="600" fill="#94a3b8" text-anchor="end" letter-spacing="2">ABOUT</text>
 </svg>

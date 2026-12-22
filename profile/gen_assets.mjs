@@ -1,6 +1,6 @@
 /**
- * Gera os SVGs estáticos do perfil (header, títulos, sobre, trajetória, projetos e footer).
- * Uso: node profile/gen_assets.mjs
+ * Generates static profile SVGs (header, section titles, about, journey, projects, footer).
+ * Usage: node profile/gen_assets.mjs
  */
 import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -43,10 +43,10 @@ function header() {
   const H = 370;
 
   const phrases = [
-    "construindo sistemas escaláveis na Chuva Inc.",
-    "codando com React, Angular, TypeScript e PHP",
-    "explorando Drupal, Laravel, CI/CD e IA",
-    "produzindo músicas e jogando Cyberpunk 2077",
+    "building scalable systems at Chuva Inc.",
+    "coding with React, Angular, TypeScript & PHP",
+    "exploring Drupal, Laravel, CI/CD & AI",
+    "producing music & playing Grand Theft Auto VI",
   ];
 
   const slot = 3.8;
@@ -83,12 +83,12 @@ function header() {
 
   const code = [
     { type: "open" },
-    { k: "  local", v: '"Salvador, BA"', vc: EMERALD },
-    { k: "  formacao", v: '"Ciência da Computação · UFBA"', vc: EMERALD },
-    { k: "  trabalho", v: '"Full-Stack Dev · Chuva Inc."', vc: EMERALD },
-    { k: "  estudando", v: '["Drupal", "Angular", "CI/CD"]', vc: PURPLE_100 },
-    { k: "  jogoFavorito", v: '"Cyberpunk 2077"', vc: GOLD },
-    { k: "  musica", v: '"soundcloud.com/linsmar"', vc: ORANGE },
+    { k: "  location", v: '"Salvador, BA · Brazil"', vc: EMERALD },
+    { k: "  degree", v: '"B.Sc. Computer Science · UFBA"', vc: EMERALD },
+    { k: "  role", v: '"Full-Stack Dev · Chuva Inc."', vc: EMERALD },
+    { k: "  learning", v: '["Drupal", "Angular", "CI/CD"]', vc: PURPLE_100 },
+    { k: "  favoriteGame", v: '"Grand Theft Auto VI"', vc: GOLD },
+    { k: "  music", v: '"soundcloud.com/linsmar"', vc: ORANGE },
     { type: "close" },
   ];
 
@@ -159,11 +159,11 @@ function header() {
 <rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="16" fill="none" stroke="${BORDER}"/>
 
 <!-- Portfolio-style status badge -->
-<rect x="58" y="38" width="406" height="28" rx="14" fill="${PANEL2}" fill-opacity=".88" stroke="${BORDER}"/>
+<rect x="58" y="38" width="380" height="28" rx="14" fill="${PANEL2}" fill-opacity=".88" stroke="${BORDER}"/>
 <circle cx="75" cy="52" r="4" fill="${EMERALD}">
   <animate attributeName="opacity" values="1;.25;1" dur="1.8s" repeatCount="indefinite"/>
 </circle>
-${text(89, 56, "DESENVOLVEDOR FULL-STACK  ·  SALVADOR, BA", 11, PURPLE_100, MONO, 600, "start", 'letter-spacing="0.9"')}
+${text(89, 56, "FULL-STACK DEVELOPER  ·  SALVADOR, BR", 11, PURPLE_100, MONO, 600, "start", 'letter-spacing="0.9"')}
 
 <!-- Portfolio-style hero heading -->
 <g clip-path="url(#rv)">
@@ -179,13 +179,13 @@ ${text(89, 56, "DESENVOLVEDOR FULL-STACK  ·  SALVADOR, BA", 11, PURPLE_100, MON
   <animate attributeName="width" from="0" to="34" dur=".55s" begin="1.25s" fill="freeze"/>
 </rect>
 
-${text(60, 206, "CIÊNCIA DA COMPUTAÇÃO · UFBA   /   CHUVA INC.", 13.5, PURPLE_100, MONO, 600, "start", 'letter-spacing="2.2"')}
+${text(60, 206, "COMPUTER SCIENCE · UFBA   /   CHUVA INC.", 13.5, PURPLE_100, MONO, 600, "start", 'letter-spacing="2.2"')}
 
 ${text(60, 255, "›", 22, EMERALD, MONO, 700)}
 ${typerTexts.join("\n")}
 
 <g transform="translate(60 304)">
-  ${text(0, 0, "FULL-STACK · FRONT-END · BACK-END · CI/CD · MÚSICA", 11.5, MUTED, MONO, 500, "start", 'letter-spacing="2.2"')}
+  ${text(0, 0, "FULL-STACK · FRONTEND · BACKEND · CI/CD · MUSIC", 11.5, MUTED, MONO, 500, "start", 'letter-spacing="2.2"')}
 </g>
 <g transform="translate(60 332)">
   ${text(0, 0, "~/Linsmar7  ·  linsmarvital.com", 11.5, "#a78bfa", MONO, 500, "start", 'letter-spacing="1.2"')}
@@ -208,7 +208,7 @@ ${typerTexts.join("\n")}
 
   save(
     "header.svg",
-    svg(W, H, body, "Linsmar Vital — Bacharel em Ciência da Computação (UFBA) e Desenvolvedor Full-Stack na Chuva Inc.")
+    svg(W, H, body, "Linsmar Vital — Computer Science Graduate (UFBA) & Full-Stack Developer at Chuva Inc.")
   );
 }
 
@@ -242,17 +242,17 @@ function about() {
   const H = 382;
 
   const para = [
-    "Bacharel em Ciência da Computação pela UFBA e Desenvolvedor Full-Stack na Chuva Inc.,",
-    "construindo sistemas escaláveis que impactam milhares de usuários no ambiente acadêmico",
-    "e explorando novas ideias através de projetos pessoais. Quero gerar impacto com código!",
+    "Computer Science graduate from UFBA and Full-Stack Developer at Chuva Inc.,",
+    "building scalable web systems that impact thousands of users in academia",
+    "and exploring new ideas through personal projects. I want to build impactful solutions!",
   ];
 
   const rows = [
-    ["ATUALMENTE", "Desenvolvedor Full-Stack na Chuva Inc. + projetos pessoais", PURPLE_100],
-    ["FORMAÇÃO", "Bacharelado em Ciência da Computação · UFBA (2019–2026)", "#c084fc"],
-    ["APRENDENDO", "Drupal, Angular, CI/CD, arquitetura web e IA", EMERALD],
-    ["FUN FACT", "Meu jogo favorito é Cyberpunk 2077 ⚡", GOLD],
-    ["MÚSICA", "Também amo música! Ouça minhas faixas no SoundCloud 🎵", ORANGE],
+    ["CURRENTLY", "Full-Stack Developer at Chuva Inc. + personal projects", PURPLE_100],
+    ["EDUCATION", "B.Sc. in Computer Science · UFBA (2019–2026)", "#c084fc"],
+    ["LEARNING", "Drupal, Angular, CI/CD, web architecture & AI", EMERALD],
+    ["FUN FACT", "My favorite game is Grand Theft Auto VI ⚡", GOLD],
+    ["MUSIC", "I also love music! Check out my tracks on SoundCloud 🎵", ORANGE],
   ];
 
   const out = [
@@ -276,7 +276,7 @@ function about() {
     `<rect width="${W}" height="${H}" rx="16" fill="url(#aglow)"/>`,
     corners(W, H),
     `<g clip-path="url(#ac)"><rect x="0" y="-70" width="${W}" height="70" fill="url(#asc)"><animateTransform attributeName="transform" type="translate" values="0 0;0 ${H + 70}" dur="7.5s" repeatCount="indefinite"/></rect></g>`,
-    text(40, 48, "Hello World 👋 — como posso te ajudar a mudar o mundo?", 19.5, PURPLE_100, SANS, 700),
+    text(40, 48, "Hello World 👋 — how can I help you change the world?", 19.5, PURPLE_100, SANS, 700),
   ];
 
   para.forEach((line, i) => {
@@ -305,7 +305,7 @@ function about() {
     text(W - 40, H - 24, "LET'S CODE! 🎇", 12, PURPLE_100, MONO, 700, "end", 'letter-spacing="2"')
   );
 
-  save("about-card.svg", svg(W, H, out.join("\n"), "Sobre Linsmar Vital"));
+  save("about-card.svg", svg(W, H, out.join("\n"), "About Linsmar Vital"));
 }
 
 function experience() {
@@ -314,26 +314,26 @@ function experience() {
   const cards = [
     [
       "DEV",
-      "2022 – ATUAL",
+      "2022 – PRESENT",
       "Chuva Inc.",
-      "Full-Stack & Front-End",
-      "Sistemas escaláveis com Angular, React, PHP, Laravel e Drupal no ambiente acadêmico.",
+      "Full-Stack & Frontend",
+      "Building scalable web apps with Angular, React, PHP, Laravel and Drupal for academia.",
       "#c084fc",
     ],
     [
       "B.Sc",
       "2019 – 2026",
       "UFBA",
-      "Ciência da Computação",
-      "Bacharelado com base sólida em engenharia de software, bancos de dados e arquitetura.",
+      "Computer Science",
+      "B.Sc. focused on software engineering, databases, algorithms and architecture.",
       PURPLE_100,
     ],
     [
-      "EJ",
+      "JE",
       "2019 – 2022",
       "InfoJr UFBA",
-      "Front-End & Gestão",
-      "Desenvolvimento web e gestão de pessoas na empresa júnior de informática da UFBA.",
+      "Frontend & People",
+      "Web development and people management at UFBA's Computer Science junior enterprise.",
       EMERALD,
     ],
   ];
@@ -358,7 +358,7 @@ function experience() {
         `<animateTransform attributeName="transform" type="rotate" from="0 ${x + 50} 62" to="360 ${x + 50} 62" dur="16s" repeatCount="indefinite"/>` +
         `</circle>` +
         text(x + 50, 68, big, big.length > 3 ? 16 : 18, color, MONO, 700, "middle") +
-        text(x + 96, 52, period, 10.5, color, MONO, 700, "start", 'letter-spacing="1.8"') +
+        text(x + 96, 52, period, 10.5, color, MONO, 700, "start", 'letter-spacing="1.6"') +
         text(x + 96, 76, org, 18.5, PURPLE_50, SANS, 800) +
         text(x + 22, 118, role, 12.5, PURPLE_100, MONO, 600) +
         wrapped.map((ln, j) => text(x + 22, 144 + j * 19, ln, 13, TEXT_SUB, SANS, 400)).join("") +
@@ -368,7 +368,7 @@ function experience() {
 
   save(
     "experience.svg",
-    svg(W, H, out.join("\n"), "Trajetória: Chuva Inc., Bacharelado em Ciência da Computação na UFBA e InfoJr UFBA")
+    svg(W, H, out.join("\n"), "Journey: Chuva Inc., B.Sc. in Computer Science at UFBA, and InfoJr UFBA")
   );
 }
 
@@ -377,7 +377,7 @@ function project(slug, kicker, name, desc, stack, color, status, badge = null) {
   const H = 236;
   const lines = wrap(desc, 49).slice(0, 4);
   const stColor =
-    status === "ONLINE" ? EMERALD : status === "PÚBLICO" ? PURPLE_100 : ORANGE;
+    status === "LIVE" ? EMERALD : status === "PUBLIC" ? PURPLE_100 : ORANGE;
   const stw = Math.ceil(status.length * 7.2 + 28);
 
   const out = [
@@ -426,62 +426,62 @@ function project(slug, kicker, name, desc, stack, color, status, badge = null) {
 const PROJECTS = [
   [
     "rankedly",
-    "FULL-STACK · CURADORIA",
+    "FULL-STACK · CURATION",
     "RankedLy",
-    "Plataforma para criar, ranquear e compartilhar listas personalizadas (jogos, filmes e música) com IGDB, TMDB, Deezer e Better-Auth.",
+    "Full-stack platform to curate, rank and share custom lists (games, movies & music) with IGDB, TMDB, Deezer and Better-Auth.",
     ["React Router", "TypeScript", "PostgreSQL", "Docker"],
     PURPLE_100,
-    "ONLINE",
-    "★ DESTAQUE",
+    "LIVE",
+    "★ FEATURED",
   ],
   [
     "tga",
-    "FULL-STACK · TEMPO REAL",
+    "FULL-STACK · REAL-TIME",
     "TGA Winners",
-    "Bolão do The Game Awards com apuração ao vivo via SSE, Bingo 5×5, previsões, arquivo histórico (2014–2025) e quiz anti-spoiler.",
+    "The Game Awards prediction pool with live SSE scoring, 5×5 Bingo, predictions, 2014–2025 archive and anti-spoiler quiz.",
     ["React", "Node.js", "SQLite", "SSE"],
     GOLD,
-    "PÚBLICO",
+    "PUBLIC",
     null,
   ],
   [
     "aurora",
     "OPEN SOURCE · LOCAL-FIRST",
     "Aurora Finance",
-    "Finanças pessoais 100% locais com importação OFX/CSV/PDF, categorização híbrida com IA opcional e banco SQLite local.",
+    "100% local personal finance platform with OFX/CSV/PDF import, hybrid categorization with optional AI and local SQLite.",
     ["Next.js", "TypeScript", "Drizzle", "SQLite"],
     EMERALD,
-    "PÚBLICO",
+    "PUBLIC",
     null,
   ],
   [
     "gridvideo",
-    "FRONT-END · ZERO-DEPS",
+    "FRONTEND · ZERO-DEPS",
     "GridVideo",
-    "Reprodutor e matriz de vídeos multi-stream em JavaScript puro com sincronização, playlists, volume individual e janelas livres.",
+    "Lightweight zero-dependency multi-stream video matrix player in vanilla JavaScript with sync, playlists and freeform windows.",
     ["JavaScript", "HTML5", "CSS3"],
     CYAN,
-    "PÚBLICO",
+    "PUBLIC",
     null,
   ],
   [
     "links",
     "FULL-STACK · SSR",
     "Links",
-    "Mural minimalista para arquivar links e mídias da web com prévias ricas automáticas, tags, pessoas e busca textual completa.",
+    "Minimalist bookmarking wall for web links and media with automatic rich previews, tags, people and full-text search.",
     ["React Router", "TypeScript", "Postgres", "Drizzle"],
     "#c084fc",
-    "PÚBLICO",
+    "PUBLIC",
     null,
   ],
   [
     "portfolio",
-    "WEB · BILÍNGUE PT/EN",
-    "Portfólio",
-    "Portfólio pessoal com identidade roxa em glassmorphism, dark/light mode, internacionalização i18n e animações suaves.",
+    "WEB · BILINGUAL EN/PT",
+    "Portfolio",
+    "Personal portfolio featuring a dark purple glassmorphism design, dark/light mode, i18n internationalization and smooth motion.",
     ["Next.js", "Tailwind CSS", "i18n"],
     PINK,
-    "ONLINE",
+    "LIVE",
     null,
   ],
 ];
@@ -513,12 +513,12 @@ function footer() {
 header();
 
 for (const [slug, num, cmd, tag] of [
-  ["about", "01", "whoami", "SOBRE"],
-  ["experience", "02", "cat trajetoria.log", "TRAJETÓRIA"],
-  ["projects", "03", "ls projetos/ --destaque", "PROJETOS"],
-  ["stack", "04", "cat stack.json", "TECNOLOGIAS"],
-  ["stats", "05", "git log --stat --all", "ATIVIDADE"],
-  ["contact", "06", "./contato.sh", "CONTATO"],
+  ["about", "01", "whoami", "ABOUT"],
+  ["experience", "02", "cat journey.log", "JOURNEY"],
+  ["projects", "03", "ls projects/ --featured", "PROJECTS"],
+  ["stack", "04", "cat stack.json", "TECH STACK"],
+  ["stats", "05", "git log --stat --all", "ACTIVITY"],
+  ["contact", "06", "./contact.sh", "CONTACT"],
 ]) {
   title(slug, num, cmd, tag);
 }
@@ -531,4 +531,4 @@ for (const p of PROJECTS) {
 }
 
 footer();
-console.log("Static profile SVGs generated successfully.");
+console.log("Static English profile SVGs generated successfully.");

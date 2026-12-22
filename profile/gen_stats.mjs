@@ -1,7 +1,7 @@
 /**
- * Gera os cards de atividade do GitHub com dados reais via GraphQL API.
- * Uso no GitHub Actions: GH_TOKEN=... GH_USER=Linsmar7 node profile/gen_stats.mjs
- * Uso inicial (seed):    node profile/gen_stats.mjs --seed
+ * Generates GitHub activity SVG cards from live GraphQL API data.
+ * GitHub Actions usage: GH_TOKEN=... GH_USER=Linsmar7 node profile/gen_stats.mjs
+ * Seed usage:           node profile/gen_stats.mjs --seed
  */
 import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -223,20 +223,20 @@ function buildSeedData() {
 }
 
 function fmt(n) {
-  return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 }
 
 function statsCard(d) {
   const W = 880;
   const H = 172;
-  const scopeLabel = d.hasPrivate ? "públicos e privados" : "repositórios públicos";
-  const commitSub = d.hasPrivate ? "inclui privados" : "no GitHub";
+  const scopeLabel = d.hasPrivate ? "public & private" : "public repos";
+  const commitSub = d.hasPrivate ? "incl. private" : "on GitHub";
 
   const tiles = [
-    [fmt(d.total), "CONTRIBUIÇÕES", `desde ${d.since}`, PURPLE_100],
+    [fmt(d.total), "CONTRIBUTIONS", `since ${d.since}`, PURPLE_100],
     [fmt(d.commits), "COMMITS", commitSub, "#c084fc"],
-    [fmt(d.last_year), "NO ÚLTIMO ANO", "contribuições", EMERALD],
-    [fmt(d.repos), "REPOSITÓRIOS", scopeLabel, PINK],
+    [fmt(d.last_year), "LAST YEAR", "contributions", EMERALD],
+    [fmt(d.repos), "REPOSITORIES", scopeLabel, PINK],
   ];
 
   const tw = 205;
@@ -261,7 +261,7 @@ function statsCard(d) {
     W,
     H,
     out.join("\n"),
-    `Estatísticas: ${tiles.map((t) => `${t[0]} ${t[1].toLowerCase()}`).join(", ")}`
+    `Stats: ${tiles.map((t) => `${t[0]} ${t[1].toLowerCase()}`).join(", ")}`
   );
 }
 
@@ -272,16 +272,16 @@ function langsCard(d, limit = 7) {
   const sum = langs.reduce((acc, l) => acc + l[2], 0);
   const rest = 100 - sum;
   if (rest > 0.5) {
-    langs = [...langs, ["Outras", BORDER, rest]];
+    langs = [...langs, ["Other", BORDER, rest]];
   }
 
   const subText = d.hasPrivate
-    ? "média entre os projetos · inclui privados"
-    : "média entre os projetos";
+    ? "average across repos · incl. private"
+    : "average across repos";
 
   const out = [
     `<rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="16" fill="${PANEL}" stroke="${BORDER}"/>`,
-    text(24, 38, "LINGUAGENS MAIS USADAS", 11.5, PURPLE_100, MONO, 700, "start", 'letter-spacing="2"'),
+    text(24, 38, "MOST USED LANGUAGES", 11.5, PURPLE_100, MONO, 700, "start", 'letter-spacing="2"'),
     text(W - 24, 38, subText, 11.5, MUTED, MONO, 400, "end"),
     `<clipPath id="bar"><rect x="24" y="54" width="${W - 48}" height="12" rx="6"/></clipPath>`,
     `<rect x="24" y="54" width="${W - 48}" height="12" rx="6" fill="${PANEL2}"/>`,
@@ -317,16 +317,12 @@ function langsCard(d, limit = 7) {
     W,
     H,
     out.join("\n"),
-    `Linguagens: ${langs.map((l) => `${l[0]} ${l[2].toFixed(1)}%`).join(", ")}`
+    `Languages: ${langs.map((l) => `${l[0]} ${l[2].toFixed(1)}%`).join(", ")}`
   );
 }
 
 function isoWeekdaySunday0(iso) {
   return new Date(`${iso}T12:00:00Z`).getUTCDay();
-}
-
-function diaBr(iso) {
-  return `${iso.slice(8, 10)}/${iso.slice(5, 7)}/${iso.slice(0, 4)}`;
 }
 
 function shade(hex, factor) {
@@ -354,20 +350,20 @@ function heatmap(d) {
 
   const out = [
     `<rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="16" fill="${PANEL}" stroke="${BORDER}"/>`,
-    text(24, 38, "CONTRIBUIÇÕES NO ÚLTIMO ANO", 11.5, PURPLE_100, MONO, 700, "start", 'letter-spacing="2"'),
+    text(24, 38, "CONTRIBUTIONS IN THE LAST YEAR", 11.5, PURPLE_100, MONO, 700, "start", 'letter-spacing="2"'),
     `<text x="${W - 24}" y="38" text-anchor="end" font-family="${MONO}" font-size="12.5">` +
       `<tspan fill="${PURPLE_50}" font-weight="700">${fmt(d.last_year)}</tspan>` +
-      `<tspan fill="${MUTED}"> contribuições</tspan></text>`,
+      `<tspan fill="${MUTED}"> contributions</tspan></text>`,
   ];
 
-  const meses = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   let lastM = null;
 
   cal.forEach((week, wi) => {
     const x = x0 + wi * (cell + gap);
     const m = parseInt(week[0][0].slice(5, 7), 10);
     if (m !== lastM && wi < cal.length - 2) {
-      out.push(text(x, y0 - 10, meses[m - 1], 11, MUTED, MONO));
+      out.push(text(x, y0 - 10, months[m - 1], 11, MUTED, MONO));
       lastM = m;
     }
     const dl = (0.1 + wi * 0.025).toFixed(3);
@@ -375,7 +371,7 @@ function heatmap(d) {
       const wd = isoWeekdaySunday0(day);
       return (
         `<rect x="${x}" y="${y0 + wd * (cell + gap)}" width="${cell}" height="${cell}" rx="3" ` +
-        `fill="${HEATMAP_LEVELS[lvl(cnt)]}"><title>${diaBr(day)}: ${cnt}</title></rect>`
+        `fill="${HEATMAP_LEVELS[lvl(cnt)]}"><title>${day}: ${cnt}</title></rect>`
       );
     });
     out.push(
@@ -384,21 +380,21 @@ function heatmap(d) {
   });
 
   for (const [i, lab] of [
-    [1, "seg"],
-    [3, "qua"],
-    [5, "sex"],
+    [1, "Mon"],
+    [3, "Wed"],
+    [5, "Fri"],
   ]) {
     out.push(text(x0 - 10, y0 + i * (cell + gap) + 10, lab, 10.5, MUTED, MONO, 400, "end"));
   }
 
   const lx = W - 24 - 5 * 15 - 40;
-  out.push(text(lx - 8, H - 15, "menos", 10.5, MUTED, MONO, 400, "end"));
+  out.push(text(lx - 8, H - 15, "less", 10.5, MUTED, MONO, 400, "end"));
   HEATMAP_LEVELS.forEach((c, i) => {
     out.push(`<rect x="${lx + i * 15}" y="${H - 25}" width="11" height="11" rx="3" fill="${c}"/>`);
   });
-  out.push(text(lx + 5 * 15 + 4, H - 15, "mais", 10.5, MUTED, MONO));
+  out.push(text(lx + 5 * 15 + 4, H - 15, "more", 10.5, MUTED, MONO));
 
-  return svg(W, H, out.join("\n"), `${d.last_year} contribuições no último ano`);
+  return svg(W, H, out.join("\n"), `${d.last_year} contributions in the last year`);
 }
 
 function heatmap3d(d) {
@@ -434,10 +430,10 @@ function heatmap3d(d) {
 
   const out = [
     `<rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="16" fill="${PANEL}" stroke="${BORDER}"/>`,
-    text(24, 38, "CONTRIBUIÇÕES NO ÚLTIMO ANO · 3D", 11.5, PURPLE_100, MONO, 700, "start", 'letter-spacing="2"'),
+    text(24, 38, "CONTRIBUTIONS IN THE LAST YEAR · 3D", 11.5, PURPLE_100, MONO, 700, "start", 'letter-spacing="2"'),
     `<text x="${W - 24}" y="38" text-anchor="end" font-family="${MONO}" font-size="12.5">` +
       `<tspan fill="${PURPLE_50}" font-weight="700">${fmt(d.last_year)}</tspan>` +
-      `<tspan fill="${MUTED}"> contribuições</tspan></text>`,
+      `<tspan fill="${MUTED}"> contributions</tspan></text>`,
   ];
 
   const n = cal.length;
@@ -468,7 +464,7 @@ function heatmap3d(d) {
     if (cnt === 0) {
       out.push(
         `<g>${polys.map(([p, f]) => `<polygon points="${p}" fill="${f}"/>`).join("")}` +
-          `<title>${diaBr(day)}: nenhuma contribuição</title></g>`
+          `<title>${day}: no contributions</title></g>`
       );
       continue;
     }
@@ -485,25 +481,25 @@ function heatmap3d(d) {
       .join("");
     out.push(
       `<g opacity="0"><set attributeName="opacity" to="1" begin="${dl}s" fill="freeze"/>` +
-        `${anim}<title>${diaBr(day)}: ${cnt} contribuiç${cnt === 1 ? "ão" : "ões"}</title></g>`
+        `${anim}<title>${day}: ${cnt} contribution${cnt === 1 ? "" : "s"}</title></g>`
     );
   }
 
-  const meses = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   let lastM = null;
   cal.forEach((week, wi) => {
     const m = parseInt(week[0][0].slice(5, 7), 10);
     if (m !== lastM && wi < n - 2) {
       const [x, y] = P(wi, 7.9);
-      out.push(text(x.toFixed(1), (y + 4).toFixed(1), meses[m - 1], 11, MUTED, MONO));
+      out.push(text(x.toFixed(1), (y + 4).toFixed(1), months[m - 1], 11, MUTED, MONO));
       lastM = m;
     }
   });
 
   for (const [i, lab] of [
-    [1, "seg"],
-    [3, "qua"],
-    [5, "sex"],
+    [1, "Mon"],
+    [3, "Wed"],
+    [5, "Fri"],
   ]) {
     const [x, y] = P(-0.7, i + 0.5);
     out.push(text(x.toFixed(1), (y + 4).toFixed(1), lab, 10.5, MUTED, MONO, 400, "end"));
@@ -517,11 +513,11 @@ function heatmap3d(d) {
     if (cur > best) best = cur;
   }
 
-  const avg = (d.last_year / Math.max(active, 1)).toFixed(1).replace(".", ",");
+  const avg = (d.last_year / Math.max(active, 1)).toFixed(1);
   const info = [
-    [`${active}`, "dias ativos", CYAN],
-    [`${best} dias`, "maior sequência", EMERALD],
-    [avg, "média por dia ativo", PURPLE_100],
+    [`${active}`, "active days", CYAN],
+    [`${best} days`, "longest streak", EMERALD],
+    [avg, "avg per active day", PURPLE_100],
   ];
 
   info.forEach(([num, lab, col], i) => {
@@ -534,15 +530,15 @@ function heatmap3d(d) {
   });
 
   const lx = W - 24 - 5 * 15 - 30;
-  out.push(text(lx - 8, 86, "menos", 10.5, MUTED, MONO, 400, "end"));
+  out.push(text(lx - 8, 86, "less", 10.5, MUTED, MONO, 400, "end"));
   HEATMAP_LEVELS.forEach((c, i) => {
     const hh = 3 + i * 3;
     out.push(`<rect x="${lx + i * 15}" y="${87 - hh}" width="11" height="${hh}" rx="1.5" fill="${c}"/>`);
   });
-  out.push(text(lx + 5 * 15 + 4, 86, "mais", 10.5, MUTED, MONO));
-  out.push(text(W - 24, 103, "altura = contribuições do dia", 10.5, MUTED, MONO, 400, "end"));
+  out.push(text(lx + 5 * 15 + 4, 86, "more", 10.5, MUTED, MONO));
+  out.push(text(W - 24, 103, "height = daily contributions", 10.5, MUTED, MONO, 400, "end"));
 
-  return svg(W, H, out.join("\n"), `${d.last_year} contribuições no último ano, em 3D`);
+  return svg(W, H, out.join("\n"), `${d.last_year} contributions in the last year, in 3D`);
 }
 
 function render(data) {
@@ -561,7 +557,7 @@ async function main() {
 
   const token = process.env.GH_TOKEN;
   if (!token) {
-    console.error("GH_TOKEN não definido; nada foi alterado.");
+    console.error("GH_TOKEN is not set; nothing was changed.");
     process.exit(1);
   }
 
