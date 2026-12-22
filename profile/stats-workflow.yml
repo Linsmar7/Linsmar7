@@ -1,0 +1,45 @@
+# Copie este arquivo para `.github/workflows/stats.yml` para gerar e atualizar
+# automaticamente `profile/stats.svg`, `profile/langs.svg`, `profile/heatmap.svg`
+# e `profile/heatmap-3d.svg` todos os dias via GitHub Actions.
+# (Opcional: crie o secret `METRICS_TOKEN` com escopos `repo` e `read:user` para incluir repositórios privados.)
+
+name: Atualizar estatísticas do perfil
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "profile/stats.svg"
+      - "profile/langs.svg"
+      - "profile/heatmap.svg"
+      - "profile/heatmap-3d.svg"
+  schedule:
+    - cron: "17 6 * * *" # todo dia, ~03h de Brasília
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Gerar cards com dados reais
+        env:
+          GH_TOKEN: ${{ secrets.METRICS_TOKEN || github.token }}
+          GH_USER: ${{ github.repository_owner }}
+        run: node profile/gen_stats.mjs
+
+      - name: Salvar no repositório
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile/stats.svg profile/langs.svg profile/heatmap.svg profile/heatmap-3d.svg
+          git diff --cached --quiet || git commit -m "chore: atualiza estatísticas do perfil"
+          git push

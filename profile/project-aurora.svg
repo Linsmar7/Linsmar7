@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 236" width="430" height="236" role="img">
+<title>Aurora Finance: Finanças pessoais 100% locais com importação OFX/CSV/PDF, categorização híbrida com IA opcional e banco SQLite local.</title>
+<defs>
+  <linearGradient id="sweep-aurora" x1="0" x2="1">
+    <stop offset="0" stop-color="#34d399" stop-opacity="0"/>
+    <stop offset=".5" stop-color="#34d399"/>
+    <stop offset="1" stop-color="#34d399" stop-opacity="0"/>
+  </linearGradient>
+  <clipPath id="clip-aurora"><rect width="430" height="236" rx="16"/></clipPath>
+  <radialGradient id="gl-aurora" cx="1" cy="0" r=".9">
+    <stop offset="0" stop-color="#34d399" stop-opacity=".18"/>
+    <stop offset="1" stop-color="#34d399" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<rect x=".5" y=".5" width="429" height="235" rx="16" fill="#0f081d" stroke="#392259"/>
+<rect width="430" height="236" rx="16" fill="url(#gl-aurora)"/>
+<g clip-path="url(#clip-aurora)"><rect x="-160" y="0" width="160" height="3" fill="url(#sweep-aurora)"><animate attributeName="x" values="-160;430;430" keyTimes="0;.62;1" dur="4.2s" repeatCount="indefinite"/></rect></g>
+<text x="24" y="36" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="10.5" font-weight="700" fill="#34d399" text-anchor="start" letter-spacing="2.2">OPEN SOURCE · LOCAL-FIRST</text>
+<text x="24" y="71" font-family="'Inter','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="24" font-weight="800" fill="#fbf7ff" text-anchor="start">Aurora Finance</text>
+<rect x="327" y="20" width="79" height="22" rx="11" fill="#d6acf2" fill-opacity=".14" stroke="#d6acf2" stroke-opacity=".5"/>
+<circle cx="339" cy="31" r="3.5" fill="#d6acf2"><animate attributeName="opacity" values="1;.3;1" dur="1.7s" repeatCount="indefinite"/></circle>
+<text x="372.5" y="35" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="10" font-weight="700" fill="#d6acf2" text-anchor="middle" letter-spacing="1">PÚBLICO</text>
+<text x="24" y="102" font-family="'Inter','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#cbd5e1" text-anchor="start">Finanças pessoais 100% locais com importação</text>
+<text x="24" y="123" font-family="'Inter','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#cbd5e1" text-anchor="start">OFX/CSV/PDF, categorização híbrida com IA</text>
+<text x="24" y="144" font-family="'Inter','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="400" fill="#cbd5e1" text-anchor="start">opcional e banco SQLite local.</text>
+<rect x="24" y="192" width="71" height="24" rx="12" fill="#34d399" fill-opacity=".14" stroke="#34d399" stroke-opacity=".48"/><text x="59.5" y="208" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="11" font-weight="600" fill="#34d399" text-anchor="middle">Next.js</text><rect x="102" y="192" width="92" height="24" rx="12" fill="#34d399" fill-opacity=".14" stroke="#34d399" stroke-opacity=".48"/><text x="148" y="208" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="11" font-weight="600" fill="#34d399" text-anchor="middle">TypeScript</text><rect x="201" y="192" width="71" height="24" rx="12" fill="#34d399" fill-opacity=".14" stroke="#34d399" stroke-opacity=".48"/><text x="236.5" y="208" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="11" font-weight="600" fill="#34d399" text-anchor="middle">Drizzle</text><rect x="279" y="192" width="63" height="24" rx="12" fill="#34d399" fill-opacity=".14" stroke="#34d399" stroke-opacity=".48"/><text x="310.5" y="208" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="11" font-weight="600" fill="#34d399" text-anchor="middle">SQLite</text>
+</svg>

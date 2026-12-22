@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 370" width="1200" height="370" role="img">
+<title>Linsmar Vital — Bacharel em Ciência da Computação (UFBA) e Desenvolvedor Full-Stack na Chuva Inc.</title>
+
+<defs>
+  <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1.15" fill="#8850bf" fill-opacity=".14"/>
+  </pattern>
+  <radialGradient id="glow1" cx=".18" cy=".22" r=".55">
+    <stop offset="0" stop-color="#5a378c" stop-opacity=".42"/>
+    <stop offset="1" stop-color="#5a378c" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="glow2" cx=".86" cy=".85" r=".52">
+    <stop offset="0" stop-color="#8850bf" stop-opacity=".24"/>
+    <stop offset="1" stop-color="#8850bf" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="nameGrad" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#5a378c"/>
+    <stop offset=".5" stop-color="#8850bf"/>
+    <stop offset="1" stop-color="#d6acf2"/>
+  </linearGradient>
+  <linearGradient id="barGrad" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#5a378c"/>
+    <stop offset=".55" stop-color="#8850bf"/>
+    <stop offset="1" stop-color="#d6acf2"/>
+  </linearGradient>
+  <clipPath id="rv">
+    <rect x="0" y="0" width="0" height="370">
+      <animate attributeName="width" from="0" to="660" dur="1.25s" begin=".12s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".2 .7 .2 1"/>
+    </rect>
+  </clipPath>
+  <style>@keyframes bl{50%{opacity:0}} .cur{animation:bl 1s steps(1) infinite}</style>
+  <clipPath id="ty0"><rect x="88" y="232" height="32" width="0"><animate attributeName="width" dur="15.20s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.0888;0.2270;0.2500;1.0000" values="0.0;489.5;489.5;0.0;0.0"/></rect></clipPath>
+  <clipPath id="ty1"><rect x="88" y="232" height="32" width="0"><animate attributeName="width" dur="15.20s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.2500;0.3388;0.4770;0.5000;1.0000" values="0.0;0.0;478.8;478.8;0.0;0.0"/></rect></clipPath>
+  <clipPath id="ty2"><rect x="88" y="232" height="32" width="0"><animate attributeName="width" dur="15.20s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.5000;0.5888;0.7270;0.7500;1.0000" values="0.0;0.0;414.6;414.6;0.0;0.0"/></rect></clipPath>
+  <clipPath id="ty3"><rect x="88" y="232" height="32" width="0"><animate attributeName="width" dur="15.20s" repeatCount="indefinite" calcMode="linear" keyTimes="0.0000;0.7500;0.8388;0.9770;1.0000" values="0.0;0.0;468.1;468.1;0.0"/></rect></clipPath>
+</defs>
+
+<rect width="1200" height="370" rx="16" fill="#07030e"/>
+<rect width="1200" height="370" rx="16" fill="url(#dots)"/>
+<rect width="1200" height="370" rx="16" fill="url(#glow1)"/>
+<rect width="1200" height="370" rx="16" fill="url(#glow2)"/>
+<rect x=".5" y=".5" width="1199" height="369" rx="16" fill="none" stroke="#392259"/>
+
+<!-- Portfolio-style status badge -->
+<rect x="58" y="38" width="406" height="28" rx="14" fill="#190f26" fill-opacity=".88" stroke="#392259"/>
+<circle cx="75" cy="52" r="4" fill="#34d399">
+  <animate attributeName="opacity" values="1;.25;1" dur="1.8s" repeatCount="indefinite"/>
+</circle>
+<text x="89" y="56" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="11" font-weight="600" fill="#d6acf2" text-anchor="start" letter-spacing="0.9">DESENVOLVEDOR FULL-STACK  ·  SALVADOR, BA</text>
+
+<!-- Portfolio-style hero heading -->
+<g clip-path="url(#rv)">
+  <text x="58" y="148" font-family="'Inter','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="72" font-weight="800" letter-spacing="-2">
+    <tspan fill="url(#nameGrad)">LINSMAR</tspan><tspan fill="#fbf7ff"> VITAL</tspan>
+  </text>
+</g>
+
+<rect x="60" y="168" width="0" height="4" rx="2" fill="url(#barGrad)">
+  <animate attributeName="width" from="0" to="142" dur=".85s" begin=".85s" fill="freeze"/>
+</rect>
+<rect x="210" y="168" width="0" height="4" rx="2" fill="#d6acf2">
+  <animate attributeName="width" from="0" to="34" dur=".55s" begin="1.25s" fill="freeze"/>
+</rect>
+
+<text x="60" y="206" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="13.5" font-weight="600" fill="#d6acf2" text-anchor="start" letter-spacing="2.2">CIÊNCIA DA COMPUTAÇÃO · UFBA   /   CHUVA INC.</text>
+
+<text x="60" y="255" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="22" font-weight="700" fill="#34d399" text-anchor="start">›</text>
+<g clip-path="url(#ty0)"><text x="88" y="255" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="17.5" font-weight="400" fill="#f1f5f9" text-anchor="start">construindo sistemas escaláveis na Chuva Inc.</text></g>
+<g clip-path="url(#ty1)"><text x="88" y="255" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="17.5" font-weight="400" fill="#f1f5f9" text-anchor="start">codando com React, Angular, TypeScript e PHP</text></g>
+<g clip-path="url(#ty2)"><text x="88" y="255" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="17.5" font-weight="400" fill="#f1f5f9" text-anchor="start">explorando Drupal, Laravel, CI/CD e IA</text></g>
+<g clip-path="url(#ty3)"><text x="88" y="255" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="17.5" font-weight="400" fill="#f1f5f9" text-anchor="start">produzindo músicas e jogando Cyberpunk 2077</text></g>
+
+<g transform="translate(60 304)">
+  <text x="0" y="0" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="11.5" font-weight="500" fill="#94a3b8" text-anchor="start" letter-spacing="2.2">FULL-STACK · FRONT-END · BACK-END · CI/CD · MÚSICA</text>
+</g>
+<g transform="translate(60 332)">
+  <text x="0" y="0" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="11.5" font-weight="500" fill="#a78bfa" text-anchor="start" letter-spacing="1.2">~/Linsmar7  ·  linsmarvital.com</text>
+</g>
+
+<!-- Glass code card -->
+<g>
+  <rect x="678" y="54" width="468" height="262" rx="14" fill="#0f081d" stroke="#392259"/>
+  <path d="M678 68 a14 14 0 0 1 14 -14 h440 a14 14 0 0 1 14 14 v18 h-468z" fill="#190f26"/>
+  <line x1="678" y1="86" x2="1146" y2="86" stroke="#392259" stroke-opacity=".6"/>
+  <circle cx="700" cy="70" r="5.2" fill="#ff5f57"/>
+  <circle cx="718" cy="70" r="5.2" fill="#febc2e"/>
+  <circle cx="736" cy="70" r="5.2" fill="#28c840"/>
+  <text x="912" y="74" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="12" font-weight="500" fill="#d6acf2" text-anchor="middle">linsmar.ts</text>
+  <text x="734" y="122" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="13" opacity="0" xml:space="preserve"><tspan fill="#d6acf2">const</tspan><tspan fill="#fbf7ff"> linsmar</tspan><tspan fill="#94a3b8"> = {</tspan><animate attributeName="opacity" from="0" to="1" dur=".35s" begin="0.55s" fill="freeze"/></text><text x="716" y="122" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="11.5" fill="#4c3570" text-anchor="end">1</text><text x="734" y="146" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="13" opacity="0" xml:space="preserve"><tspan fill="#c084fc">  local</tspan><tspan fill="#94a3b8">: </tspan><tspan fill="#34d399">&quot;Salvador, BA&quot;</tspan><tspan fill="#94a3b8">,</tspan><animate attributeName="opacity" from="0" to="1" dur=".35s" begin="0.75s" fill="freeze"/></text><text x="716" y="146" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="11.5" fill="#4c3570" text-anchor="end">2</text><text x="734" y="170" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="13" opacity="0" xml:space="preserve"><tspan fill="#c084fc">  formacao</tspan><tspan fill="#94a3b8">: </tspan><tspan fill="#34d399">&quot;Ciência da Computação · UFBA&quot;</tspan><tspan fill="#94a3b8">,</tspan><animate attributeName="opacity" from="0" to="1" dur=".35s" begin="0.95s" fill="freeze"/></text><text x="716" y="170" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="11.5" fill="#4c3570" text-anchor="end">3</text><text x="734" y="194" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="13" opacity="0" xml:space="preserve"><tspan fill="#c084fc">  trabalho</tspan><tspan fill="#94a3b8">: </tspan><tspan fill="#34d399">&quot;Full-Stack Dev · Chuva Inc.&quot;</tspan><tspan fill="#94a3b8">,</tspan><animate attributeName="opacity" from="0" to="1" dur=".35s" begin="1.15s" fill="freeze"/></text><text x="716" y="194" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="11.5" fill="#4c3570" text-anchor="end">4</text><text x="734" y="218" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="13" opacity="0" xml:space="preserve"><tspan fill="#c084fc">  estudando</tspan><tspan fill="#94a3b8">: </tspan><tspan fill="#d6acf2">[&quot;Drupal&quot;, &quot;Angular&quot;, &quot;CI/CD&quot;]</tspan><tspan fill="#94a3b8">,</tspan><animate attributeName="opacity" from="0" to="1" dur=".35s" begin="1.35s" fill="freeze"/></text><text x="716" y="218" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="11.5" fill="#4c3570" text-anchor="end">5</text><text x="734" y="242" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="13" opacity="0" xml:space="preserve"><tspan fill="#c084fc">  jogoFavorito</tspan><tspan fill="#94a3b8">: </tspan><tspan fill="#facc15">&quot;Cyberpunk 2077&quot;</tspan><tspan fill="#94a3b8">,</tspan><animate attributeName="opacity" from="0" to="1" dur=".35s" begin="1.55s" fill="freeze"/></text><text x="716" y="242" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="11.5" fill="#4c3570" text-anchor="end">6</text><text x="734" y="266" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="13" opacity="0" xml:space="preserve"><tspan fill="#c084fc">  musica</tspan><tspan fill="#94a3b8">: </tspan><tspan fill="#fb923c">&quot;soundcloud.com/linsmar&quot;</tspan><tspan fill="#94a3b8">,</tspan><animate attributeName="opacity" from="0" to="1" dur=".35s" begin="1.75s" fill="freeze"/></text><text x="716" y="266" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="11.5" fill="#4c3570" text-anchor="end">7</text><text x="734" y="290" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="13" opacity="0" xml:space="preserve"><tspan fill="#94a3b8">};</tspan><animate attributeName="opacity" from="0" to="1" dur=".35s" begin="1.95s" fill="freeze"/></text><text x="716" y="290" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="11.5" fill="#4c3570" text-anchor="end">8</text>
+  <rect x="756" y="278" width="8.5" height="15" fill="#d6acf2" class="cur" opacity="0">
+    <animate attributeName="opacity" from="0" to="1" dur=".1s" begin="2.2s" fill="freeze"/>
+  </rect>
+</g>
+</svg>

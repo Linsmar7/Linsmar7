@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 156" width="1200" height="156" role="img">
+<title>Linsmar Vital — LET&#39;S CODE!</title>
+
+<defs>
+  <linearGradient id="waveGrad" x1="0" x2="1">
+    <stop offset="0" stop-color="#5a378c"/>
+    <stop offset=".5" stop-color="#8850bf"/>
+    <stop offset="1" stop-color="#d6acf2"/>
+  </linearGradient>
+</defs>
+<path fill="url(#waveGrad)" fill-opacity=".22" d="M0 74 C 220 34 420 112 620 74 S 1000 34 1200 74 V156 H0Z">
+  <animate attributeName="d" dur="9s" repeatCount="indefinite" values="M0 74 C 220 34 420 112 620 74 S 1000 34 1200 74 V156 H0Z;M0 84 C 220 114 420 34 620 84 S 1000 114 1200 64 V156 H0Z;M0 74 C 220 34 420 112 620 74 S 1000 34 1200 74 V156 H0Z"/>
+</path>
+<path fill="url(#waveGrad)" fill-opacity=".38" d="M0 104 C 250 82 450 132 650 104 S 1000 82 1200 108 V156 H0Z">
+  <animate attributeName="d" dur="7s" repeatCount="indefinite" values="M0 104 C 250 82 450 132 650 104 S 1000 82 1200 108 V156 H0Z;M0 110 C 250 130 450 88 650 112 S 1000 128 1200 98 V156 H0Z;M0 104 C 250 82 450 132 650 104 S 1000 82 1200 108 V156 H0Z"/>
+</path>
+<text x="600" y="34" text-anchor="middle" font-family="'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace" font-size="14">
+  <tspan fill="#34d399">✓</tspan><tspan fill="#94a3b8">  &lt;Linsmar Vital /&gt; · </tspan><tspan fill="#fbf7ff" font-weight="700">LET'S CODE! 🎇</tspan><tspan fill="#d6acf2"> ▌</tspan>
+</text>
+</svg>
